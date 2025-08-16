@@ -1,0 +1,83 @@
+# Role-Based Access Control Configuration
+# Format: array of endpoints with path and permissions
+# '*' means all roles have access
+# Empty roles array means no access
+
+endpoints:
+  - path: "/api/v1/apps"
+    permissions:
+      GET: ["*"]
+      POST: ["admin", "editor"]
+      PUT: ["admin", "editor"]
+      DELETE: ["admin"]
+  
+  - path: "/api/v1/apps/environments"
+    permissions:
+      GET: ["*"]
+  
+  - path: "/api/v1/apps/*/*/config"
+    permissions:
+      GET: ["*"]
+      POST: ["admin", "editor"]
+      PUT: ["admin", "editor"]
+      DELETE: ["admin"]
+  
+  - path: "/api/v1/apps/*/*/schema"
+    permissions:
+      GET: ["*"]
+      POST: ["admin", "editor"]
+      PUT: ["admin", "editor"]
+  
+  - path: "/api/v1/apps/*/*/tokens"
+    permissions:
+      GET: ["*"]
+      POST: ["admin", "editor"]
+      DELETE: ["admin", "editor"]
+  
+  - path: "/api/v1/apps/*/*/rollout"
+    permissions:
+      GET: ["*"]
+      POST: ["admin", "editor"]
+  
+  - path: "/api/v1/apps/*/*/rollout/promote"
+    permissions:
+      POST: ["admin", "editor"]
+
+  - path: "/api/v1/apps/*/*/rollout/status"
+    permissions:
+      GET: ["*"]
+  
+  - path: "/api/v1/users"
+    permissions:
+      GET: ["admin"]
+      POST: ["admin"]
+      PUT: ["admin"]
+      DELETE: ["admin"]
+  
+  - path: "/api/v1/users/*/password"
+    permissions:
+      PUT: ["admin"]
+  
+  - path: "/api/v1/clients"
+    permissions:
+      GET: ["*"]
+  
+  - path: "/api/v1/client/*/config"
+    permissions:
+      GET: ["*"]
+  
+  - path: "/api/v1/client/*/heartbeat"
+    permissions:
+      POST: ["*"]
+  
+  - path: "/api/v1/auth/login"
+    permissions:
+      POST: ["*"]
+  
+  - path: "/api/v1/environments"
+    permissions:
+      GET: ["*"]
+  
+  - path: "/health"
+    permissions:
+      GET: ["*"]

@@ -1,0 +1,3 @@
+./ui-server/node_modules/
+./ui-server/dist/
+./config-server/data/config.db
